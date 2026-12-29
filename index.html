@@ -5,8 +5,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>História em Roteiro</title>
-<style>
-body {
+<style> *{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:30px 18px;
+  color:#f0e5ce;
+  font-family:Georgia,serif;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+  background-color:#17130f;
+  background-image:
+    radial-gradient(ellipse at 20% 15%,rgba(139,99,48,.23),transparent 45%),
+    radial-gradient(ellipse at 85% 75%,rgba(91,60,34,.22),transparent 45%),
+    repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(196,157,94,.035) 50px),
+    linear-gradient(135deg,#211a13,#100e0b 65%,#292015);
+}
+
+h1{
+  color:#d6ad65;
+  font-family:Georgia,serif;
+  letter-spacing:1px;
+  text-shadow:0 2px 15px rgba(214,173,101,.2);
+}
+
+.sub{color:#c2b49b;line-height:1.7}
+
+label{display:block;margin-top:20px;font-weight:bold}
+
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  margin-top:9px;
+  background:#211c16;
+  color:#f0e5ce;
+  border:1px solid #655035;
+  border-radius:9px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:18px;
+  background:linear-gradient(135deg,#d6ad65,#a77b39);
+  color:#17120b;
+  border:0;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+}
+
+#resultado{
+  display:none;
+  margin-top:25px;
+  background:#211c16;
+  border:1px solid #655035;
+  color:#eee0c5;
+  padding:18px;
+  border-radius:12px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.small{font-size:12px;color:#c2b49b;margin-top:20px}
   font-family: Arial, sans-serif;
   background: #101827;
   color: white;
@@ -24,21 +88,10 @@ textarea, input, select {
   border: 1px solid #444;
   background: #202c3d;
   color: white;
-}
-button {
-  width: 100%;
-  padding: 15px;
-  background: #e9a832;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 16px;
-}
-#resultado {
+#resultado 
   white-space: pre-wrap;
   line-height: 1.6;
   margin-top: 20px;
-}
 </style>
 </head>
 <body>
