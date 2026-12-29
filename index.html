@@ -1,138 +1,196 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>História em Roteiro</title>
-<style> *{box-sizing:border-box}
-
-body{
-  margin:0;
-  padding:30px 18px;
-  color:#f0e5ce;
-  font-family:Georgia,serif;
-  max-width:700px;
-  margin-left:auto;
-  margin-right:auto;
-  background-color:#17130f;
-  background-image:
-    radial-gradient(ellipse at 20% 15%,rgba(139,99,48,.23),transparent 45%),
-    radial-gradient(ellipse at 85% 75%,rgba(91,60,34,.22),transparent 45%),
-    repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(196,157,94,.035) 50px),
-    linear-gradient(135deg,#211a13,#100e0b 65%,#292015);
-}
-
-h1{
-  color:#d6ad65;
-  font-family:Georgia,serif;
-  letter-spacing:1px;
-  text-shadow:0 2px 15px rgba(214,173,101,.2);
-}
-
-.sub{color:#c2b49b;line-height:1.7}
-
-label{display:block;margin-top:20px;font-weight:bold}
-
-input,select,textarea{
-  width:100%;
-  padding:14px;
-  margin-top:9px;
-  background:#211c16;
-  color:#f0e5ce;
-  border:1px solid #655035;
-  border-radius:9px;
-  font-size:16px;
-}
-
-button{
-  width:100%;
-  padding:15px;
-  margin-top:18px;
-  background:linear-gradient(135deg,#d6ad65,#a77b39);
-  color:#17120b;
-  border:0;
-  border-radius:9px;
-  font-size:16px;
-  font-weight:bold;
-}
-
-#resultado{
-  display:none;
-  margin-top:25px;
-  background:#211c16;
-  border:1px solid #655035;
-  color:#eee0c5;
-  padding:18px;
-
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15120e">
+  <meta name="description" content="Transforme acontecimentos históricos em ideias para vídeos com estruturas de roteiro prontas para desenvolver.">
+  <title>História em Roteiro — Ideias que atravessam o tempo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#15120e;--panel:#211b14;--panel2:#292117;--gold:#d7b477;--gold2:#a98248;--text:#f3ead9;--muted:#b9ad98;--line:rgba(215,180,119,.22)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--text);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,rgba(153,111,53,.22),transparent 42%),radial-gradient(ellipse at 100% 70%,rgba(96,65,35,.15),transparent 38%),var(--bg)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 59px,rgba(215,180,119,.07) 60px),repeating-linear-gradient(90deg,transparent 0,transparent 59px,rgba(215,180,119,.04) 60px);mask-image:linear-gradient(to bottom,black,transparent 80%)}
+    .wrap{position:relative;width:min(100% - 36px,860px);margin:auto;padding:38px 0 28px}
+    header{text-align:center;padding:30px 12px 34px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font:600 11px/1.2 Arial,sans-serif;letter-spacing:2.8px;text-transform:uppercase}
+    .eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:var(--gold2)}
+    h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:normal;letter-spacing:-1.7px;margin:20px 0 14px}
+    h1 span{color:var(--gold);font-style:italic}
+    .intro{max-width:550px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.75}
+    .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;color:var(--gold2);font-size:13px}
+    .ornament:before,.ornament:after{content:"";width:64px;height:1px;background:var(--line)}
+    .panel{background:linear-gradient(145deg,rgba(42,33,23,.97),rgba(27,23,18,.98));border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025)}
+    .panel-head{margin-bottom:26px}
+    .panel-head h2{font-size:25px;font-weight:normal;margin:0 0 8px}
+    .panel-head p{margin:0;color:var(--muted);font:14px/1.6 Arial,sans-serif}
+    label{display:block;margin:20px 0 9px;color:#e9dcc5;font:600 13px Arial,sans-serif;letter-spacing:.35px}
+    input,select{width:100%;padding:15px 16px;border-radius:10px;border:1px solid rgba(215,180,119,.25);background:#17140f;color:var(--text);font:15px Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+    input::placeholder{color:#817665}
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,180,119,.1)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+    .examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#9e927e;font:12px Arial,sans-serif}
+    .chip{border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:#d6c29f;background:rgba(215,180,119,.05);font:12px Arial,sans-serif;cursor:pointer}
+    .chip:hover{background:rgba(215,180,119,.14)}
+    .primary{width:100%;margin-top:27px;padding:16px 20px;border:0;border-radius:10px;background:linear-gradient(110deg,#e2c38a,#b58b50);color:#1b150d;font:700 14px Arial,sans-serif;letter-spacing:.45px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .2s,filter .2s}
+    .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .primary:active{transform:translateY(0)}
+    .result{display:none;margin-top:22px;padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:rgba(17,15,12,.88)}
+    .result.show{display:block;animation:rise .35s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+    .result-kicker{color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+    .result h2{font-size:clamp(22px,4vw,30px);font-weight:normal;margin:7px 0 0;overflow-wrap:anywhere}
+    .actions{display:flex;gap:8px}
+    .secondary{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:#e7d7b9;font:12px Arial,sans-serif;cursor:pointer}
+    .secondary:hover{background:rgba(215,180,119,.1)}
+    .scene{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:20px 0}
+    .number{width:30px;height:30px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:12px Arial,sans-serif}
+    .scene h3{font-size:16px;font-weight:normal;color:var(--gold);margin:2px 0 7px}
+    .scene p{margin:0;color:#c8bdab;font:14px/1.7 Arial,sans-serif}
+    .note{margin-top:22px;padding:13px 15px;border-left:2px solid var(--gold2);background:rgba(215,180,119,.06);color:#bbae99;font:12px/1.65 Arial,sans-serif}
+    footer{text-align:center;padding:27px 12px 10px;color:#817665;font:11px/1.7 Arial,sans-serif}
+    footer span{color:var(--gold2)}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,860px);padding-top:20px}header{padding:25px 6px 28px}.grid{grid-template-columns:1fr}.panel{border-radius:14px}.result-top{align-items:flex-start}.actions{width:100%}.secondary{flex:1}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
-<h1>🎬 História em Roteiro</h1>
-<p>Transforme acontecimentos históricos em ideias para vídeos.</p>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Uma ferramenta para contar o passado</div>
+      <h1>História em <span>Roteiro</span></h1>
+      <p class="intro">Grandes histórias merecem ser contadas. Transforme um tema histórico em uma estrutura envolvente para seu próximo vídeo.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
 
-<label>Tema histórico</label>
-<input id="tema" placeholder="Ex: Muro de Berlim">
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-head">
+        <h2 id="form-title">Comece sua narrativa</h2>
+        <p>Escolha o tema e o estilo. Sua estrutura aparece logo abaixo.</p>
+      </div>
+      <form id="roteiro-form">
+        <label for="tema">Qual história vamos contar?</label>
+        <input id="tema" name="tema" maxlength="100" placeholder="Ex.: A queda do Muro de Berlim" required>
+        <div class="examples">Sugestões:
+          <button class="chip" type="button" data-tema="Império Romano">Império Romano</button>
+          <button class="chip" type="button" data-tema="Cleópatra">Cleópatra</button>
+          <button class="chip" type="button" data-tema="Segunda Guerra Mundial">Segunda Guerra</button>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="duracao">Duração do vídeo</label>
+            <select id="duracao" name="duracao">
+              <option>30 segundos</option>
+              <option selected>60 segundos</option>
+              <option>90 segundos</option>
+              <option>3 minutos</option>
+            </select>
+          </div>
+          <div>
+            <label for="estilo">Estilo da narrativa</label>
+            <select id="estilo" name="estilo">
+              <option>Documentário</option>
+              <option>Curiosidade histórica</option>
+              <option>Suspense</option>
+              <option>Narrativa cinematográfica</option>
+            </select>
+          </div>
+        </div>
+        <button class="primary" type="submit">✦ &nbsp; Criar estrutura do roteiro</button>
+      </form>
+    </section>
 
-<label>Duração do vídeo</label>
-<select id="duracao">
-<option>30 segundos</option>
-<option>60 segundos</option>
-<option>90 segundos</option>
-<option>3 minutos</option>
-</select>
+    <section class="result" id="resultado" aria-live="polite" aria-labelledby="resultado-titulo">
+      <div class="result-top">
+        <div>
+          <div class="result-kicker">Sua estrutura está pronta</div>
+          <h2 id="resultado-titulo"></h2>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="copiar" type="button">Copiar roteiro</button>
+          <button class="secondary" id="novo" type="button">Novo tema</button>
+        </div>
+      </div>
+      <div id="cenas"></div>
+      <div class="note">Esta ferramenta cria uma estrutura inicial, não uma pesquisa histórica. Antes de publicar, confira datas, nomes, fontes e acontecimentos em referências confiáveis.</div>
+    </section>
 
-<label>Estilo do vídeo</label>
-<select id="estilo">
-<option>Documentário</option>
-<option>Curiosidade histórica</option>
-<option>Suspense</option>
-<option>Narrativa cinematográfica</option>
-</select>
+    <footer>Feito para quem acredita que <span>o passado nunca deixa de contar histórias.</span></footer>
+  </main>
+  <script>
+    const form = document.getElementById('roteiro-form');
+    const temaInput = document.getElementById('tema');
+    const resultado = document.getElementById('resultado');
+    const titulo = document.getElementById('resultado-titulo');
+    const cenasEl = document.getElementById('cenas');
+    let textoParaCopiar = '';
 
-<button onclick="gerar()">Criar estrutura do roteiro</button>
+    const cenas = [
+      ['Abertura — O gancho', tema => 'Abra com uma pergunta provocadora ou uma imagem marcante que desperte curiosidade sobre ' + tema + '. Apresente o mistério ou conflito sem revelar tudo.'],
+      ['Contexto — O mundo daquela época', tema => 'Situe o público no tempo e no lugar. Explique brevemente quem eram os envolvidos e o que estava acontecendo antes de ' + tema + '.'],
+      ['Desenvolvimento — Os acontecimentos', tema => 'Conte os fatos em uma sequência clara. Mostre decisões, disputas e acontecimentos que ajudam a entender ' + tema + '.'],
+      ['Virada — O momento decisivo', tema => 'Destaque o episódio que mudou o rumo da história. Explique por que aquele momento foi tão importante.'],
+      ['Conclusão — O legado', tema => 'Mostre as consequências e o impacto de ' + tema + '. Termine com uma reflexão ou pergunta que fique na cabeça de quem assistiu.']
+    ];
 
-<div id="resultado"></div>
+    document.querySelectorAll('[data-tema]').forEach(botao => {
+      botao.addEventListener('click', () => {
+        temaInput.value = botao.dataset.tema;
+        temaInput.focus();
+      });
+    });
 
-<script>
-function gerar() {
- const tema = document.getElementById("tema").value.trim();
- const duracao = document.getElementById("duracao").value;
- const estilo = document.getElementById("estilo").value;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const tema = temaInput.value.trim();
+      if (!tema) { temaInput.focus(); return; }
+      const duracao = document.getElementById('duracao').value;
+      const estilo = document.getElementById('estilo').value;
+      titulo.textContent = tema;
+      cenasEl.replaceChildren();
+      textoParaCopiar = 'ROTEIRO: ' + tema + '\nDuração: ' + duracao + '\nEstilo: ' + estilo + '\n\n';
 
- if (!tema) {
-   alert("Digite um tema histórico!");
-   return;
- }
+      cenas.forEach(([nome, descricao], index) => {
+        const article = document.createElement('article');
+        article.className = 'scene';
+        const number = document.createElement('div');
+        number.className = 'number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        const content = document.createElement('div');
+        const heading = document.createElement('h3');
+        heading.textContent = nome;
+        const paragraph = document.createElement('p');
+        paragraph.textContent = descricao(tema);
+        content.append(heading, paragraph);
+        article.append(number, content);
+        cenasEl.append(article);
+        textoParaCopiar += (index + 1) + '. ' + nome + '\n' + descricao(tema) + '\n\n';
+      });
 
- const texto = `
-ROTEIRO: ${tema.toUpperCase()}
+      textoParaCopiar += 'OBSERVAÇÃO: Estrutura inicial. Verifique os fatos históricos em fontes confiáveis antes de publicar.';
+      resultado.classList.add('show');
+      resultado.scrollIntoView({behavior:'smooth',block:'start'});
+    });
 
-Duração: ${duracao}
-Estilo: ${estilo}
+    document.getElementById('copiar').addEventListener('click', async () => {
+      const botao = document.getElementById('copiar');
+      try {
+        await navigator.clipboard.writeText(textoParaCopiar);
+        botao.textContent = 'Copiado!';
+        setTimeout(() => botao.textContent = 'Copiar roteiro', 1800);
+      } catch {
+        botao.textContent = 'Não foi possível copiar';
+        setTimeout(() => botao.textContent = 'Copiar roteiro', 2200);
+      }
+    });
 
-CENA 1 — ABERTURA
-Comece com uma pergunta intrigante sobre ${tema}.
-
-CENA 2 — CONTEXTO
-Apresente o período histórico e explique o que estava acontecendo.
-
-CENA 3 — DESENVOLVIMENTO
-Conte os principais acontecimentos relacionados a ${tema}.
-
-CENA 4 — MOMENTO MARCANTE
-Destaque um acontecimento importante dessa história.
-
-CENA 5 — CONCLUSÃO
-Explique as consequências históricas e termine com uma reflexão.
-
-OBSERVAÇÃO:
-Pesquise e confirme os fatos históricos antes de publicar.
-`;
-
- document.getElementById("resultado").textContent = texto;
-}
-</script>
+    document.getElementById('novo').addEventListener('click', () => {
+      resultado.classList.remove('show');
+      temaInput.focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
 </body>
 </html>
