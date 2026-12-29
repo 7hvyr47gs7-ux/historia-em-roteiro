@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>História em Roteiro</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 25px;
+  max-width: 650px;
+  margin: auto;
+}
+h1 { color: #f5b942; }
+textarea, input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #202c3d;
+  color: white;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #e9a832;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+#resultado {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h1>🎬 História em Roteiro</h1>
+<p>Transforme acontecimentos históricos em ideias para vídeos.</p>
+
+<label>Tema histórico</label>
+<input id="tema" placeholder="Ex: Muro de Berlim">
+
+<label>Duração do vídeo</label>
+<select id="duracao">
+<option>30 segundos</option>
+<option>60 segundos</option>
+<option>90 segundos</option>
+<option>3 minutos</option>
+</select>
+
+<label>Estilo do vídeo</label>
+<select id="estilo">
+<option>Documentário</option>
+<option>Curiosidade histórica</option>
+<option>Suspense</option>
+<option>Narrativa cinematográfica</option>
+</select>
+
+<button onclick="gerar()">Criar estrutura do roteiro</button>
+
+<div id="resultado"></div>
+
+<script>
+function gerar() {
+ const tema = document.getElementById("tema").value.trim();
+ const duracao = document.getElementById("duracao").value;
+ const estilo = document.getElementById("estilo").value;
+
+ if (!tema) {
+   alert("Digite um tema histórico!");
+   return;
+ }
+
+ const texto = `
+ROTEIRO: ${tema.toUpperCase()}
+
+Duração: ${duracao}
+Estilo: ${estilo}
+
+CENA 1 — ABERTURA
+Comece com uma pergunta intrigante sobre ${tema}.
+
+CENA 2 — CONTEXTO
+Apresente o período histórico e explique o que estava acontecendo.
+
+CENA 3 — DESENVOLVIMENTO
+Conte os principais acontecimentos relacionados a ${tema}.
+
+CENA 4 — MOMENTO MARCANTE
+Destaque um acontecimento importante dessa história.
+
+CENA 5 — CONCLUSÃO
+Explique as consequências históricas e termine com uma reflexão.
+
+OBSERVAÇÃO:
+Pesquise e confirme os fatos históricos antes de publicar.
+`;
+
+ document.getElementById("resultado").textContent = texto;
+}
+</script>
+</body>
+</html>
