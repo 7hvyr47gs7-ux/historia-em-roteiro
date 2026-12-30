@@ -1,37 +1,55 @@
 # História em Roteiro
 
-Estúdio gratuito no navegador para planejar vídeos históricos, do gancho inicial ao kit de publicação.
+Estúdio no navegador para planejar vídeos históricos, do gancho inicial ao kit de publicação.
 
 ## Recursos
 
 - Planos com 5, 7 ou 9 cenas, conforme a duração.
-- Gancho, narração sugerida e descrição visual de cada cena.
-- Prompts para orientar animações e imagens em estilos diferentes.
-- Orientações de continuidade visual dos personagens.
-- Direção de edição, título, legenda, hashtags e chamada final.
-- Campo para registrar fontes e observações de pesquisa.
-- Checklist de revisão histórica e de publicação.
-- Copiar o roteiro, exportar TXT ou Markdown.
-- Preferências e rascunho salvos localmente no navegador, quando o armazenamento estiver disponível.
-- Interface responsiva para celular e computador.
+- Narração, descrição visual e prompts de imagem/animação por cena.
+- Storyboard visual para organizar enquadramentos e sequência.
+- Orientações de continuidade dos personagens e direção de edição.
+- Título, legenda, hashtags e chamada final.
+- Pesquisa rápida de páginas de referência na Wikipédia em português, com links.
+- Campo para registrar fontes e checklist de revisão histórica.
+- Copiar o roteiro e exportar TXT ou Markdown.
+- Preferências salvas localmente no navegador.
 
 ## Como usar
 
-1. Acesse https://7hvyr47gs7-ux.github.io/historia-em-roteiro/.
-2. Informe o tema e escolha plataforma, duração e estilos.
-3. Gere o plano, revise cada cena e complete a pesquisa.
-4. Registre as fontes consultadas e marque o checklist.
-5. Copie ou exporte o roteiro para continuar a produção.
+1. Abra https://7hvyr47gs7-ux.github.io/historia-em-roteiro/.
+2. Informe o tema e personalize o vídeo.
+3. Use **Pesquisar este tema** para encontrar páginas de referência.
+4. Revise as fontes, o roteiro e os prompts antes de produzir.
+5. Copie ou exporte o material.
 
-## Limites e responsabilidade histórica
+## Ativar a geração com IA (configuração necessária)
 
-O gerador usa modelos de texto predefinidos. Ele **não consulta a internet, não usa IA para pesquisar e não verifica fatos automaticamente**. As narrações e os prompts são pontos de partida criativos, não relatos documentais prontos. Confira datas, nomes, citações, números, mapas, roupas, bandeiras, arquitetura e objetos em fontes confiáveis. Não apresente falas dramatizadas como citações reais.
+O site estático do GitHub Pages não pode guardar uma chave secreta com segurança. Por isso, o repositório inclui `worker.js`, um backend para Cloudflare Workers. A IA só será ativada depois que o Worker for publicado e receber uma chave válida.
 
-Os dados do rascunho são guardados no armazenamento local do navegador, quando disponível. Não existe sincronização entre dispositivos nem envio automático para um servidor.
+1. Entre ou crie uma conta em https://dash.cloudflare.com/.
+2. Abra **Workers & Pages** e crie um Worker.
+3. Copie o conteúdo de `worker.js` deste repositório para o editor do Worker e publique.
+4. Nas configurações do Worker, abra **Variables and Secrets** e adicione o secret `OPENAI_API_KEY` com sua chave da API OpenAI. Nunca coloque a chave no HTML, no GitHub ou no campo de endereço do site.
+5. Adicione a variável `ALLOWED_ORIGIN` com o valor `https://7hvyr47gs7-ux.github.io`.
+6. Opcionalmente, configure `OPENAI_MODEL` (padrão: `gpt-4.1-mini`).
+7. Copie o endereço público do Worker (normalmente termina em `.workers.dev`).
+8. No gerador do site, cole esse endereço em **Conexão da IA** e gere o roteiro.
+
+O Worker recebe apenas os dados do tema e das preferências, chama a API da OpenAI e devolve um roteiro em JSON. A chave permanece como secret no servidor. O uso da API pode gerar cobrança na conta OpenAI; confira seus limites e faturamento. Para reduzir abuso e custos, configure também um limite de requisições no painel Cloudflare.
+
+## Pesquisa e precisão histórica
+
+A busca integrada consulta a API pública da Wikipédia em português e mostra páginas relacionadas. A Wikipédia é um ponto de partida, não uma validação final nem uma fonte primária. Consulte também arquivos, museus, universidades, documentos oficiais e publicações acadêmicas. A IA não deve ser tratada como fonte: confirme datas, nomes, citações, números, mapas, roupas, bandeiras, arquitetura e objetos. Não apresente falas dramatizadas como citações reais.
+
+A geração com IA não significa que houve pesquisa em tempo real. O Worker orienta o modelo a sinalizar incertezas e não afirmar que consultou fontes ao vivo.
+
+## Dados e privacidade
+
+As preferências e o endereço do Worker ficam no armazenamento local do navegador. A chave da API fica somente no secret do Worker. Os temas e parâmetros enviados ao Worker são processados pelo provedor de IA para gerar o roteiro. Não envie dados pessoais ou confidenciais.
 
 ## Tecnologia
 
-HTML, CSS e JavaScript puro, sem dependências externas.
+HTML, CSS e JavaScript puro no site; Cloudflare Workers como backend opcional para a geração com IA.
 
 ---
 
