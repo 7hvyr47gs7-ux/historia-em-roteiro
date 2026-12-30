@@ -63,7 +63,7 @@ function generate(e){
 e.preventDefault();const topic=$('tema').value.trim();if(!topic){$('tema').focus();return}
 const duration=Number($('duration').value),platform=$('platform').value,style=$('style').value,visual=$('visual').value,audience=$('audience').value,ending=$('ending').value;
 const count=duration<=60?5:duration<=180?7:9;const selected=templates.slice(0,count);const weights=count===5?[.15,.18,.25,.2,.22]:count===7?[.12,.14,.16,.18,.14,.14,.12]:[.1,.1,.12,.14,.12,.12,.1,.1,.1];let cursor=0;
-const ranges=weights.map((w,i)=>{const start=cursor;cursor+=i===weights.length-1?duration:Math.round(duration*w);return[start,cursor]});
+const ranges=weights.map((w,i)=>{const start=cursor;cursor+=i===weights.length-1?duration:Math.round(duration*w);return[start,i===weights.length-1?duration:cursor]});
 const hook='E se eu te dissesse que '+topic+' foi muito mais complexo do que parece? Para entender o que realmente aconteceu, precisamos voltar ao começo.';
 put('outtitle',topic);put('subtitle',platform+' · '+style+' · '+visual);$('stats').replaceChildren();
 [['Duração',duration+' segundos'],['Estrutura',count+' cenas'],['Público',audience]].forEach(([a,b])=>{const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=a;const v=document.createElement('b');v.textContent=b;d.append(s,v);$('stats').append(d)});
