@@ -10,6 +10,8 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     if (request.method !== "POST") return Response.json({ error: "Use POST." }, { status: 405, headers: cors });
+    if (origin && origin !== allowed) return Response.json({ error: "Origem não autorizada." }, { status: 403, headers: cors });
+    if (Number(request.headers.get("Content-Length") || 0) > 12000) return Response.json({ error: "Solicitação muito grande." }, { status: 413, headers: cors });
     if (!env.OPENAI_API_KEY) return Response.json({ error: "Configure OPENAI_API_KEY nos Secrets do Worker." }, { status: 503, headers: cors });
     try {
       const input = await request.json();
