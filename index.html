@@ -1,219 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#15120e">
-  <meta name="description" content="Crie roteiros históricos com narração, cenas, duração e prompts de animação.">
-  <title>História em Roteiro — Ideias que atravessam o tempo</title>
-  <style>
-    :root{color-scheme:dark;--bg:#15120e;--panel:#211b14;--panel2:#292117;--gold:#d7b477;--gold2:#a98248;--text:#f3ead9;--muted:#b9ad98;--line:rgba(215,180,119,.22)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;color:var(--text);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,rgba(153,111,53,.22),transparent 42%),radial-gradient(ellipse at 100% 70%,rgba(96,65,35,.15),transparent 38%),var(--bg)}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 59px,rgba(215,180,119,.07) 60px),repeating-linear-gradient(90deg,transparent 0,transparent 59px,rgba(215,180,119,.04) 60px);mask-image:linear-gradient(to bottom,black,transparent 80%)}
-    .wrap{position:relative;width:min(100% - 36px,900px);margin:auto;padding:38px 0 28px}
-    header{text-align:center;padding:30px 12px 34px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font:600 11px/1.2 Arial,sans-serif;letter-spacing:2.8px;text-transform:uppercase}
-    .eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:var(--gold2)}
-    h1{font-size:clamp(36px,7vw,60px);line-height:1.05;font-weight:normal;letter-spacing:-1.7px;margin:20px 0 14px}
-    h1 span{color:var(--gold);font-style:italic}
-    .intro{max-width:580px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.75}
-    .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;color:var(--gold2);font-size:13px}
-    .ornament:before,.ornament:after{content:"";width:64px;height:1px;background:var(--line)}
-    .panel{background:linear-gradient(145deg,rgba(42,33,23,.97),rgba(27,23,18,.98));border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025)}
-    .panel-head{margin-bottom:26px}
-    .panel-head h2{font-size:25px;font-weight:normal;margin:0 0 8px}
-    .panel-head p{margin:0;color:var(--muted);font:14px/1.6 Arial,sans-serif}
-    label{display:block;margin:20px 0 9px;color:#e9dcc5;font:600 13px Arial,sans-serif;letter-spacing:.35px}
-    input,select{width:100%;padding:15px 16px;border-radius:10px;border:1px solid rgba(215,180,119,.25);background:#17140f;color:var(--text);font:15px Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
-    input::placeholder{color:#817665}
-    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,180,119,.1)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-    .examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#9e927e;font:12px Arial,sans-serif}
-    .chip{border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:#d6c29f;background:rgba(215,180,119,.05);font:12px Arial,sans-serif;cursor:pointer}
-    .chip:hover{background:rgba(215,180,119,.14)}
-    .primary{width:100%;margin-top:27px;padding:16px 20px;border:0;border-radius:10px;background:linear-gradient(110deg,#e2c38a,#b58b50);color:#1b150d;font:700 14px Arial,sans-serif;letter-spacing:.45px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .2s,filter .2s}
-    .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-    .result{display:none;margin-top:22px;padding:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:16px;background:rgba(17,15,12,.9)}
-    .result.show{display:block;animation:rise .35s ease}
-    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
-    .result-kicker{color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-    .result h2{font-size:clamp(22px,4vw,30px);font-weight:normal;margin:7px 0 0;overflow-wrap:anywhere}
-    .actions{display:flex;gap:8px;flex-wrap:wrap}
-    .secondary{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:#e7d7b9;font:12px Arial,sans-serif;cursor:pointer}
-    .secondary:hover{background:rgba(215,180,119,.1)}
-    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px}
-    .stat{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(215,180,119,.045)}
-    .stat small{display:block;color:var(--muted);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
-    .stat strong{font:14px Arial,sans-serif;color:var(--gold)}
-    .section-title{font-size:20px;font-weight:normal;color:var(--gold);margin:26px 0 12px}
-    .scene{padding:17px;margin:13px 0;border:1px solid rgba(215,180,119,.15);border-radius:12px;background:linear-gradient(120deg,rgba(42,33,23,.55),rgba(20,17,13,.45))}
-    .scene-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
-    .number{flex:0 0 32px;width:32px;height:32px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:12px Arial,sans-serif}
-    .scene h3{font-size:16px;font-weight:normal;color:var(--gold);margin:0}
-    .time{margin-left:auto;color:#b9ad98;font:11px Arial,sans-serif;white-space:nowrap}
-    .field{margin:12px 0}
-    .field b{display:block;margin-bottom:5px;color:#e9dcc5;font:700 10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
-    .field p{margin:0;color:#c8bdab;font:13px/1.7 Arial,sans-serif;white-space:pre-wrap}
-    .prompt{padding:11px 12px;border-radius:8px;background:#15120e;border:1px solid rgba(215,180,119,.12)}
-    .note{margin-top:22px;padding:13px 15px;border-left:2px solid var(--gold2);background:rgba(215,180,119,.06);color:#bbae99;font:12px/1.65 Arial,sans-serif}
-    footer{text-align:center;padding:27px 12px 10px;color:#817665;font:11px/1.7 Arial,sans-serif}
-    footer span{color:var(--gold2)}
-    @media(max-width:560px){.wrap{width:min(100% - 24px,900px);padding-top:20px}header{padding:25px 6px 28px}.grid{grid-template-columns:1fr}.panel{border-radius:14px}.result-top{align-items:flex-start}.actions{width:100%}.secondary{flex:1}.summary{grid-template-columns:1fr 1fr}.scene{padding:13px}.time{font-size:10px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<meta name="description" content="Planeje vídeos históricos com gancho, roteiro, cenas, narração, prompts visuais e kit de publicação.">
+<title>História em Roteiro | Estúdio de vídeos históricos</title>
+<style>
+:root{color-scheme:dark;--bg:#17130f;--panel:#211b15;--panel2:#2b2118;--gold:#dfbd7e;--gold2:#a77c42;--ink:#f5eddf;--muted:#b9ad9a;--line:#59452d;--green:#a9c49a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#59402255,transparent 48%),var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}button,input,select,textarea{font:inherit}.wrap{width:min(100% - 28px,980px);margin:auto;padding:26px 0 36px}
+header{text-align:center;padding:30px 12px 34px}.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,7vw,66px);font-weight:400;line-height:1.02;letter-spacing:-2px;margin:16px 0}h1 em{color:var(--gold)}.intro{max-width:640px;margin:auto;color:var(--muted);font:15px/1.8 Arial,sans-serif}.orn{color:var(--gold2);margin-top:20px}
+.panel,.output{background:linear-gradient(145deg,#2b2219f5,#1e1914f7);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 65px #0005}.panel h2{font-weight:400;font-size:25px;margin:0}.sub{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:5px 0 22px}
+label{display:block;margin:17px 0 8px;font:700 12px Arial,sans-serif;color:#ead9ba}input,select,textarea{width:100%;border:1px solid #705638;border-radius:9px;background:#17130f;color:var(--ink);padding:13px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dfbd7e20}input::placeholder{color:#817564}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip,.ghost{border:1px solid var(--line);border-radius:30px;background:#dfbd7e0b;color:#e5cca0;padding:7px 11px;font:12px Arial,sans-serif;cursor:pointer}.chip:hover,.ghost:hover{background:#dfbd7e22}.primary{width:100%;border:0;border-radius:10px;padding:15px;margin-top:24px;background:linear-gradient(110deg,#e8cb94,#b68c50);color:#21170c;font:700 13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer}.primary:hover{filter:brightness(1.08)}.hint{font:11px/1.6 Arial,sans-serif;color:#a99d8a;margin:12px 0 0}
+.output{display:none;margin-top:20px;background:#191510}.output.show{display:block;animation:up .3s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.outhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.kicker{font:700 10px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.outhead h2{font-size:clamp(24px,5vw,34px);font-weight:400;margin:4px 0;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-wrap:wrap}.ghost{border-radius:8px;padding:9px 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{padding:12px;border:1px solid #59452d;border-radius:9px;background:#dfbd7e09}.stat small{display:block;color:var(--muted);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}.stat b{font:13px Arial,sans-serif;color:var(--gold)}.block{margin-top:22px}.block h3{font-size:20px;font-weight:400;color:var(--gold);margin:0 0 10px}.hook,.scene,.kit{border:1px solid #59452d;border-radius:11px;background:linear-gradient(120deg,#30251a99,#17130f);padding:16px;margin:10px 0}.hook p,.scene p,.kit p{font:13px/1.75 Arial,sans-serif;color:#d0c4b2;margin:6px 0;white-space:pre-wrap}.scenehead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.num{width:30px;height:30px;flex:0 0 30px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:11px Arial,sans-serif}.scenehead h4{font-size:16px;font-weight:400;color:var(--gold);margin:0}.time{margin-left:auto;font:11px Arial,sans-serif;color:var(--muted);white-space:nowrap}.field{margin-top:12px}.field b,.kit b{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#e8d4b0;text-transform:uppercase}.prompt{background:#100e0b;border:1px solid #493821;border-radius:7px;padding:10px}.mini{font:11px Arial,sans-serif;color:var(--muted)}.copyone{float:right;border:0;background:none;color:var(--gold);font:11px Arial,sans-serif;cursor:pointer}.notice{border-left:2px solid var(--gold2);padding:12px 14px;background:#dfbd7e0c;color:#bfb29d;font:11px/1.7 Arial,sans-serif;margin-top:20px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8cb94;color:#21170c;padding:10px 16px;border-radius:30px;font:12px Arial,sans-serif;box-shadow:0 5px 30px #0008;display:none;z-index:5}.toast.show{display:block}footer{text-align:center;color:#857967;font:11px Arial,sans-serif;padding:24px 10px}footer em{color:var(--gold2)}
+@media(max-width:600px){.wrap{width:calc(100% - 22px);padding-top:14px}header{padding:22px 5px 26px}.grid{grid-template-columns:1fr}.panel,.output{border-radius:13px}.stats{grid-template-columns:1fr 1fr}.actions{width:100%}.actions button{flex:1}.scene{padding:12px}.time{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">Uma ferramenta para contar o passado</div>
-      <h1>História em <span>Roteiro</span></h1>
-      <p class="intro">Transforme um tema histórico em uma narrativa com narração, cenas visuais e prompts para orientar a animação do seu vídeo.</p>
-      <div class="ornament" aria-hidden="true">✦</div>
-    </header>
-    <section class="panel" aria-labelledby="form-title">
-      <div class="panel-head">
-        <h2 id="form-title">Comece sua narrativa</h2>
-        <p>Defina o tema, o tempo e a linguagem do vídeo.</p>
-      </div>
-      <form id="roteiro-form">
-        <label for="tema">Qual história vamos contar?</label>
-        <input id="tema" name="tema" maxlength="100" placeholder="Ex.: A queda do Muro de Berlim" required>
-        <div class="examples">Sugestões:
-          <button class="chip" type="button" data-tema="Império Romano">Império Romano</button>
-          <button class="chip" type="button" data-tema="Cleópatra">Cleópatra</button>
-          <button class="chip" type="button" data-tema="Segunda Guerra Mundial">Segunda Guerra</button>
-        </div>
-        <div class="grid">
-          <div>
-            <label for="duracao">Duração do vídeo</label>
-            <select id="duracao" name="duracao">
-              <option value="30">30 segundos</option>
-              <option value="60" selected>60 segundos</option>
-              <option value="90">90 segundos</option>
-              <option value="180">3 minutos</option>
-            </select>
-          </div>
-          <div>
-            <label for="estilo">Estilo da narrativa</label>
-            <select id="estilo" name="estilo">
-              <option>Documentário</option>
-              <option>Curiosidade histórica</option>
-              <option>Suspense</option>
-              <option>Narrativa cinematográfica</option>
-            </select>
-          </div>
-        </div>
-        <button class="primary" type="submit">✦ &nbsp; Criar roteiro completo</button>
-      </form>
-    </section>
-
-    <section class="result" id="resultado" aria-live="polite" aria-labelledby="resultado-titulo">
-      <div class="result-top">
-        <div>
-          <div class="result-kicker">Seu roteiro de produção</div>
-          <h2 id="resultado-titulo"></h2>
-        </div>
-        <div class="actions">
-          <button class="secondary" id="copiar" type="button">Copiar tudo</button>
-          <button class="secondary" id="novo" type="button">Novo tema</button>
-        </div>
-      </div>
-      <div class="summary" id="resumo"></div>
-      <h3 class="section-title">Roteiro cena por cena</h3>
-      <div id="cenas"></div>
-      <div class="note"><strong>Importante:</strong> o gerador cria uma estrutura criativa inicial, não uma pesquisa histórica verificada. Confira datas, nomes, falas e acontecimentos em fontes confiáveis antes de gravar ou publicar. Os prompts visuais são orientações criativas; ajuste figurinos, objetos e cenários conforme a época correta.</div>
-    </section>
-    <footer>Feito para quem acredita que <span>o passado nunca deixa de contar histórias.</span></footer>
-  </main>
-  <script>
-    const form = document.getElementById('roteiro-form');
-    const temaInput = document.getElementById('tema');
-    const resultado = document.getElementById('resultado');
-    const titulo = document.getElementById('resultado-titulo');
-    const cenasEl = document.getElementById('cenas');
-    const resumoEl = document.getElementById('resumo');
-    let textoParaCopiar = '';
-
-    const modelos = [
-      {nome:'Abertura — O gancho',fala:t=>'Imagine estar diante de um acontecimento que mudaria a história. Hoje, vamos entender '+t+' — e por que esse tema continua despertando tanta curiosidade.',visual:t=>'Comece com um plano cinematográfico que represente '+t+'. Aproxime a câmera lentamente e revele o ambiente aos poucos.',prompt:t=>'Animação histórica cinematográfica de abertura sobre '+t+', movimento lento de câmera para a frente, atmosfera dramática, iluminação volumétrica, composição detalhada, movimento natural e visual coerente com a época. Sem texto na imagem.'},
-      {nome:'Contexto — Antes dos acontecimentos',fala:t=>'Para entender essa história, precisamos voltar ao contexto. Apresente o período, o lugar e as condições que ajudam a explicar o que estava acontecendo em torno de '+t+'.',visual:t=>'Mostre o cenário da época: mapa, cidade, paisagem ou ambiente político e social relacionado a '+t+'. Use detalhes de época como apoio visual.',prompt:t=>'Cena de ambientação histórica relacionada a '+t+', plano geral do local e da época, arquitetura, roupas e objetos historicamente apropriados, câmera fazendo uma panorâmica suave, estilo documentário cinematográfico. Sem texto ou elementos modernos.'},
-      {nome:'Desenvolvimento — O que aconteceu',fala:t=>'Com o cenário apresentado, conte os principais acontecimentos ligados a '+t+'. Organize os fatos em ordem, explique quem participou e destaque as decisões e conflitos centrais.',visual:t=>'Represente os personagens, grupos ou acontecimentos centrais por meio de planos alternados. Dê preferência a ações visuais claras que ajudem o público a acompanhar a explicação.',prompt:t=>'Sequência animada de reconstrução histórica sobre '+t+', personagens em ação natural, figurinos e objetos de época, planos médios alternados, câmera estável e movimentos realistas. Evitar anacronismos e texto na imagem.'},
-      {nome:'Virada — O momento decisivo',fala:t=>'Então, chegamos ao ponto de virada. Destaque o acontecimento ou a decisão que mudou o rumo dessa história. Explique o que mudou a partir dali, sem exagerar nem inventar detalhes.',visual:t=>'Construa tensão com um close em um elemento simbólico da história, seguido de um plano mais aberto que mostre a dimensão da mudança.',prompt:t=>'Momento decisivo de uma reconstrução histórica sobre '+t+', close cinematográfico em um detalhe simbólico e transição para plano aberto, atmosfera intensa, luz dramática, movimento sutil e realista. Sem violência gráfica e sem texto.'},
-      {nome:'Conclusão — Consequências e legado',fala:t=>'Depois desses acontecimentos, vieram consequências que merecem ser lembradas. Encerre mostrando o legado de '+t+' e deixe uma pergunta ou reflexão para o público.',visual:t=>'Mostre um cenário atual ou um símbolo associado ao legado histórico. Termine com um afastamento lento da câmera e espaço visual para inserir a frase final na edição.',prompt:t=>'Cena final contemplativa sobre o legado de '+t+', composição cinematográfica, câmera se afastando lentamente, luz suave, atmosfera reflexiva, visual histórico coerente. Deixar espaço livre para inserir título na edição; não gerar letras.'}
-    ];
-
-    function formatarTempo(segundos){
-      const inicio = Math.round(segundos);
-      const fim = inicio;
-      const fmt = n => '00:'+String(n).padStart(2,'0');
-      return fmt(inicio)+'–'+fmt(fim+Math.max(1,Math.round(segundos/5)));
-    }
-
-    document.querySelectorAll('[data-tema]').forEach(botao => {
-      botao.addEventListener('click', () => { temaInput.value = botao.dataset.tema; temaInput.focus(); });
-    });
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const tema = temaInput.value.trim();
-      if (!tema) { temaInput.focus(); return; }
-      const duracao = Number(document.getElementById('duracao').value);
-      const estilo = document.getElementById('estilo').value;
-      const tempos = [0.16,0.18,0.28,0.20,0.18].map(p=>Math.round(duracao*p));
-      let acumulado = 0;
-      const intervalos = tempos.map(t=>{const a=acumulado;acumulado+=t;return [a,acumulado];});
-      const mmss = n => String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-      titulo.textContent = tema;
-      resumoEl.replaceChildren();
-      [['Duração',duracao===180?'3 minutos':duracao+' segundos'],['Estilo',estilo],['Cenas','5 etapas']].forEach(([k,v])=>{
-        const div=document.createElement('div');div.className='stat';
-        const small=document.createElement('small');small.textContent=k;
-        const strong=document.createElement('strong');strong.textContent=v;
-        div.append(small,strong);resumoEl.append(div);
-      });
-      cenasEl.replaceChildren();
-      textoParaCopiar = 'HISTÓRIA EM ROTEIRO\nTema: '+tema+'\nDuração: '+(duracao===180?'3 minutos':duracao+' segundos')+'\nEstilo: '+estilo+'\n\n';
-      modelos.forEach((modelo,i)=>{
-        const [inicio,fim]=intervalos[i];
-        const fala=modelo.fala(tema);
-        const visual=modelo.visual(tema);
-        const prompt=modelo.prompt(tema);
-        const article=document.createElement('article');article.className='scene';
-        const head=document.createElement('div');head.className='scene-head';
-        const number=document.createElement('div');number.className='number';number.textContent=String(i+1).padStart(2,'0');
-        const h=document.createElement('h3');h.textContent=modelo.nome;
-        const time=document.createElement('span');time.className='time';time.textContent=mmss(inicio)+' — '+mmss(fim);
-        head.append(number,h,time);
-        const addField=(label,value,extra='')=>{
-          const box=document.createElement('div');box.className='field';
-          const b=document.createElement('b');b.textContent=label;
-          const p=document.createElement('p');p.textContent=value;if(extra)p.classList.add(extra);
-          box.append(b,p);article.append(box);
-        };
-        article.append(head);
-        addField('Narração',fala);
-        addField('O que aparece na tela',visual);
-        addField('Prompt para animação',prompt,'prompt');
-        cenasEl.append(article);
-        textoParaCopiar += modelo.nome+' ['+mmss(inicio)+'–'+mmss(fim)+']\nNARRAÇÃO: '+fala+'\nVISUAL: '+visual+'\nPROMPT DE ANIMAÇÃO: '+prompt+'\n\n';
-      });
-      textoParaCopiar += 'NOTA: Estrutura criativa inicial. Verifique fatos, datas, personagens e detalhes visuais com fontes confiáveis antes de publicar.';
-      resultado.classList.add('show');
-      resultado.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-
-    document.getElementById('copiar').addEventListener('click', async () => {
-      const botao=document.getElementById('copiar');
-      try{await navigator.clipboard.writeText(textoParaCopiar);botao.textContent='Copiado!';}
-      catch{botao.textContent='Não foi possível copiar';}
-      setTimeout(()=>botao.textContent='Copiar tudo',2000);
-    });
-    document.getElementById('novo').addEventListener('click',()=>{
-      resultado.classList.remove('show');temaInput.focus();window.scrollTo({top:0,behavior:'smooth'});
-    });
-  </script>
-</body>
-</html>
+<main class="wrap">
+<header><div class="eyebrow">Seu pequeno estúdio de documentários</div><h1>História em <em>Roteiro</em></h1><p class="intro">Da ideia ao vídeo: organize a narrativa, planeje cada cena e prepare os prompts visuais para produzir conteúdo histórico com mais clareza.</p><div class="orn">✦ ━━━━━━━━━ ✦</div></header>
+<section class="panel" aria-labelledby="form-title">
+<h2 id="form-title">Vamos criar uma história?</h2><p class="sub">Personalize o vídeo. O gerador monta um plano criativo que você pode copiar e adaptar.</p>
+<form id="form">
+<label for="tema">Tema do vídeo</label><input id="tema" maxlength="120" placeholder="Ex.: Como caiu o Muro de Berlim" required>
+<div class="chips"><button class="chip" type="button" data-topic="A ascensão e queda do Império Romano">Império Romano</button><button class="chip" type="button" data-topic="Cleópatra, a última rainha do Egito">Cleópatra</button><button class="chip" type="button" data-topic="A queda do Muro de Berlim">Muro de Berlim</button><button class="chip" type="button" data-topic="Napoleão Bonaparte">Napoleão</button></div>
+<div class="grid"><div><label for="platform">Onde vai publicar?</label><select id="platform"><option value="TikTok / Reels / Shorts">TikTok / Reels / Shorts</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option></select></div><div><label for="duration">Duração</label><select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="90">1 minuto e meio</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></div><div><label for="style">Estilo da narrativa</label><select id="style"><option>Documentário cinematográfico</option><option>Curiosidade que prende atenção</option><option>Suspense e mistério</option><option>Épico e emocionante</option><option>Explicação simples e didática</option></select></div><div><label for="visual">Estilo visual</label><select id="visual"><option>3D cinematográfico realista</option><option>Animação 3D estilizada</option><option>Documentário realista</option><option>Ilustração histórica</option><option>Filme épico</option></select></div></div>
+<label for="audience">Para quem é o vídeo?</label><select id="audience"><option>Público geral</option><option>Jovens e adolescentes</option><option>Entusiastas de história</option><option>Estudantes</option></select>
+<label for="ending">Como terminar?</label><select id="ending"><option>Uma pergunta para gerar comentários</option><option>Uma reflexão marcante</option><option>Convite para seguir o perfil</option><option>Final sério e documental</option></select>
+<button class="primary" type="submit">✦ &nbsp; GERAR MEU PLANO DE VÍDEO</button><p class="hint">Dica: quanto mais específico for o tema, mais fácil será revisar e completar o roteiro com fontes confiáveis.</p>
+</form></section>
+<section class="output" id="output" aria-live="polite">
+<div class="outhead"><div><div class="kicker">PLANO DE PRODUÇÃO</div><h2 id="outtitle"></h2><div class="mini" id="subtitle"></div></div><div class="actions"><button class="ghost" id="copyall" type="button">Copiar tudo</button><button class="ghost" id="download" type="button">Baixar .txt</button><button class="ghost" id="reset" type="button">Novo roteiro</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="block"><h3>01 · Gancho de abertura</h3><div class="hook"><div class="mini">FRASE PARA PRENDER A ATENÇÃO</div><p id="hook"></p><button class="copyone" data-copy="hook" type="button">Copiar gancho</button></div></div>
+<div class="block"><h3>02 · Cenas, narração e animação</h3><div class="mini">Cada cena inclui fala sugerida, imagem e prompt para gerar ou orientar a animação.</div><div id="scenes"></div></div>
+<div class="block"><h3>03 · Continuidade visual</h3><div class="kit"><b>Regra de consistência dos personagens</b><p id="continuity"></p><button class="copyone" data-copy="continuity" type="button">Copiar orientação</button></div></div>
+<div class="block"><h3>04 · Direção de edição</h3><div class="kit"><p id="editing"></p><button class="copyone" data-copy="editing" type="button">Copiar</button></div></div>
+<div class="block"><h3>05 · Kit de publicação</h3><div class="kit"><b>Título sugerido</b><p id="posttitle"></p><button class="copyone" data-copy="posttitle" type="button">Copiar título</button></div><div class="kit"><b>Legenda</b><p id="caption"></p><button class="copyone" data-copy="caption" type="button">Copiar legenda</button></div><div class="kit"><b>Hashtags</b><p id="hashtags"></p><button class="copyone" data-copy="hashtags" type="button">Copiar hashtags</button></div><div class="kit"><b>Chamada final</b><p id="cta"></p></div></div>
+<div class="notice"><b>Revisão histórica:</b> este gerador organiza ideias e cria sugestões narrativas e visuais; ele não pesquisa fontes nem confirma acontecimentos. Antes de publicar, verifique datas, nomes, citações, números e relações de causa e efeito em fontes confiáveis. Não apresente falas dramatizadas como citações reais. Confira também roupas, mapas, bandeiras e objetos para evitar anacronismos.</div>
+</section>
+<footer>O passado merece ser contado com <em>imaginação, cuidado e contexto.</em></footer>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);let fullText='';
+const templates=[
+['O mundo antes da mudança','Antes de tudo mudar, existia um mundo com suas próprias regras. Para entender [TEMA], precisamos olhar para o contexto: o lugar, a época e as tensões que já estavam em movimento.','Apresente o período e o cenário. Mostre mapa, arquitetura, ruas, paisagem ou vida cotidiana que ajudem a situar o público.'],
+['As pessoas e os interesses','A história não acontece sozinha. Pessoas, grupos e instituições tinham objetivos diferentes — e suas escolhas ajudaram a conduzir os acontecimentos.','Apresente os personagens e grupos envolvidos sem inventar pensamentos ou diálogos. Use retratos, objetos, documentos e ambientes representativos.'],
+['O acontecimento central','É aqui que os acontecimentos ganham força. Explique o que ocorreu em sequência, destacando os fatos essenciais e por que aquele momento se tornou importante.','Mostre a sequência central em planos claros. Use detalhes visuais para ilustrar cada fato confirmado, sem transformar hipótese em certeza.'],
+['A virada','Uma decisão, conflito ou mudança alterou o rumo da história. O que veio depois não pode ser entendido sem esse ponto decisivo.','Construa tensão com montagem, close em um elemento simbólico e plano geral que revele a dimensão da transformação.'],
+['Consequências imediatas','O impacto não terminou naquele momento. Mostre quem foi afetado, o que mudou e quais consequências apareceram logo depois.','Use cenas de transição, mapas, ambientes e objetos coerentes com o período para mostrar as consequências documentadas.'],
+['O legado','Com o tempo, esse episódio passou a ser lembrado e interpretado de diferentes maneiras. Seu legado ajuda a explicar por que ainda falamos sobre ele hoje.','Conecte o passado ao presente com um local, monumento, documento ou símbolo relevante. Termine com uma imagem memorável.'],
+['Fechamento','A história deixa perguntas que continuam importantes. Mais do que decorar datas, entender o contexto nos ajuda a enxergar como o passado influencia o presente.','Finalize com um plano contemplativo e espaço limpo para inserir a frase final durante a edição.'],
+['O detalhe que muda a perspectiva','Há um detalhe que pode mudar a forma como enxergamos esse episódio: [INSERIR DETALHE CONFIRMADO]. Ele ajuda a entender melhor a dimensão humana e histórica do acontecimento.','Destaque um detalhe específico somente depois de confirmá-lo em uma fonte. Use macro, close ou reconstrução visual cuidadosa.'],
+['A pergunta que fica','Depois de conhecer o contexto, os envolvidos e as consequências, fica uma pergunta: que lição ou debate esse episódio deixa para o mundo de hoje?','Retome visualmente o elemento mais forte do vídeo e encerre com composição simples, sem texto gerado na imagem.']
+];
+function time(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function put(id,value){$(id).textContent=value}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function makePrompt(topic,visual,scene,consistent){return visual+' sobre '+topic+'. '+scene+' Reconstrução historicamente coerente: respeitar período, região, arquitetura, roupas, materiais e objetos. '+consistent+' Movimento natural, câmera cinematográfica, iluminação detalhada, composição clara. Sem letras, legendas, logotipos ou marcas d’água.'}
+function generate(e){
+e.preventDefault();const topic=$('tema').value.trim();if(!topic){$('tema').focus();return}
+const duration=Number($('duration').value),platform=$('platform').value,style=$('style').value,visual=$('visual').value,audience=$('audience').value,ending=$('ending').value;
+const count=duration<=60?5:duration<=180?7:9;const selected=templates.slice(0,count);const weights=count===5?[.15,.18,.25,.2,.22]:count===7?[.12,.14,.16,.18,.14,.14,.12]:[.1,.1,.12,.14,.12,.12,.1,.1,.1];let cursor=0;
+const ranges=weights.map((w,i)=>{const start=cursor;cursor+=i===weights.length-1?duration:Math.round(duration*w);return[start,cursor]});
+const hook='E se eu te dissesse que '+topic+' foi muito mais complexo do que parece? Para entender o que realmente aconteceu, precisamos voltar ao começo.';
+put('outtitle',topic);put('subtitle',platform+' · '+style+' · '+visual);$('stats').replaceChildren();
+[['Duração',duration+' segundos'],['Estrutura',count+' cenas'],['Público',audience]].forEach(([a,b])=>{const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=a;const v=document.createElement('b');v.textContent=b;d.append(s,v);$('stats').append(d)});
+put('hook',hook);$('scenes').replaceChildren();fullText='HISTÓRIA EM ROTEIRO\nTEMA: '+topic+'\nPLATAFORMA: '+platform+'\nDURAÇÃO: '+duration+' segundos\nESTILO: '+style+'\nVISUAL: '+visual+'\nPÚBLICO: '+audience+'\n\nGANCHO:\n'+hook+'\n\n';
+const consistency='Defina uma ficha visual antes de gerar as cenas: nome, idade aproximada do personagem (se relevante), formato do rosto, cabelo, tom de pele, roupa, acessórios e proporções. Reutilize a mesma descrição e, quando a ferramenta permitir, a mesma imagem de referência/seed em todas as cenas. Não mude figurino, penteado ou aparência sem motivo narrativo. Para personagens históricos, use referências visuais pesquisadas e não trate retratos artísticos como fotografias.';
+selected.forEach((tpl,i)=>{const [a,b]=ranges[i];let narration=tpl[1].replaceAll('[TEMA]',topic);if(i===0)narration=hook+' '+narration;
+const sceneVisual=tpl[2]+' Tema: '+topic+'.';const prompt=makePrompt(topic,visual,sceneVisual,'Manter consistência de personagens e cenário entre cenas.');
+const article=document.createElement('article');article.className='scene';const head=document.createElement('div');head.className='scenehead';const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const h=document.createElement('h4');h.textContent=tpl[0];const tm=document.createElement('span');tm.className='time';tm.textContent=time(a)+' — '+time(b);head.append(num,h,tm);article.append(head);
+[[ 'NARRAÇÃO SUGERIDA',narration],['O QUE MOSTRAR',sceneVisual],['PROMPT VISUAL / ANIMAÇÃO',prompt]].forEach(([label,value],j)=>{const f=document.createElement('div');f.className='field';const btag=document.createElement('b');btag.textContent=label;const p=document.createElement('p');p.textContent=value;if(j===2)p.className='prompt';f.append(btag,p);article.append(f)});
+$('scenes').append(article);fullText+='CENA '+(i+1)+' · '+tpl[0]+' ['+time(a)+'–'+time(b)+']\nNARRAÇÃO: '+narration+'\nVISUAL: '+sceneVisual+'\nPROMPT: '+prompt+'\n\n';
+});
+const edit='Ritmo: abra sem vinheta longa; use cortes acompanhando as ideias. Narração: grave em frases curtas, com pausas após informações importantes. Música: escolha uma trilha instrumental compatível com o período e com licença de uso. Som: use efeitos discretos apenas quando ajudarem a compreensão. Imagem: alterne planos gerais, médios e detalhes; evite excesso de movimento. Legendas: adicione manualmente na edição, revise nomes próprios e mantenha contraste alto. Formato: '+(platform.includes('TikTok')?'vertical 9:16, sujeito centralizado e textos dentro da área segura.':'adapte a proporção ao canal e mantenha títulos legíveis.')+' Não use imagens geradas como prova documental.';
+const posttitle=topic+' explicado: o que realmente aconteceu?';const caption='Uma viagem pela história de '+topic+'. Conheça o contexto, os acontecimentos e as consequências — e confira as fontes para entender melhor esse episódio.';const tags='#Historia #HistoriaMundial #CuriosidadesHistoricas #Documentario #AprendaHistoria';const cta=ending==='Uma pergunta para gerar comentários'?'E você, o que acha que foi o aspecto mais importante dessa história? Conta nos comentários.':ending==='Uma reflexão marcante'?'O passado não está tão distante quanto parece.':ending==='Convite para seguir o perfil'?'Siga o perfil para conhecer outras histórias que merecem ser contadas.':'Este foi um panorama do episódio. Consulte as fontes indicadas para aprofundar o tema.';
+put('continuity',consistency);put('editing',edit);put('posttitle',posttitle);put('caption',caption);put('hashtags',tags);put('cta',cta);
+fullText+='CONTINUIDADE VISUAL:\n'+consistency+'\n\nDIREÇÃO DE EDIÇÃO:\n'+edit+'\n\nTÍTULO:\n'+posttitle+'\n\nLEGENDA:\n'+caption+'\n\nHASHTAGS:\n'+tags+'\n\nCHAMADA FINAL:\n'+cta+'\n\nNOTA: Estrutura criativa; verificar fatos em fontes confiáveis antes de publicar.';
+$('output').classList.add('show');$('output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('form').addEventListener('submit',generate);document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{$('tema').value=b.dataset.topic;$('tema').focus()}));
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch{const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();try{document.execCommand('copy');toast('Copiado!')}catch{toast('Selecione e copie o texto manualmente.')}area.remove()}}
+$('copyall').addEventListener('click',()=>copy(fullText));$('download').addEventListener('click',()=>{const blob=new Blob([fullText],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='roteiro-historico.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Arquivo preparado!')});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy($(b.dataset.copy).textContent)));
+$('reset').addEventListener('click',()=>{$('output').classList.remove('show');$('tema').focus();window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body></html>
